@@ -150,7 +150,7 @@ and a trailing `+` new button) -> the terminal buffer itself -> a FOOTER of key
 chips. The chassis navigation is inherited: `<C-j>` / `<C-k>` walk tab bar ·
 terminal · footer (and `<C-k>` off the top returns to the editor on a docked
 layout), `h` / `l` on the focused tab bar switch terminals live, `<CR>` fires
-the selected bar button, overflowing bars mark hidden items with `❮ ❯`
+the selected bar button, overflowing bars mark hidden items with `󰅁 󰅂`
 chevrons; geometry / borders / backdrop come from the chassis. Mouse: click a
 tab to switch, its `×` to kill THAT terminal, `+` to spawn.
 

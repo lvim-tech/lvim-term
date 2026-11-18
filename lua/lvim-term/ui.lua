@@ -482,7 +482,7 @@ local function footer_chips(p)
         return (type(s) == "string" and s or ""):gsub("[<>]", "")
     end
     local function sep()
-        return { type = "separator", text = "●", style = { padding = { 1, 1 }, hl = "LvimUiFooterSep" } }
+        return { type = "separator", text = "\u{f09de}", style = { padding = { 1, 1 }, hl = "LvimUiFooterSep" } }
     end
     local function deferred(fn)
         return function()
