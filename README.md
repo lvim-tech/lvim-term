@@ -11,9 +11,8 @@ via a clickable tab bar, and **sent** commands (the builds / REPL workflow).
 ## Requirements
 
 Requires **Neovim >= 0.10** and [lvim-utils](https://github.com/lvim-tech/lvim-utils) (palette +
-theming). Optional integrations, both degrading gracefully when absent:
-[lvim-ui](https://github.com/lvim-tech/lvim-ui) powers the `kill` confirm and the `select` chooser
-(the tabs still work without it); [lvim-msgarea](https://github.com/lvim-tech/lvim-msgarea) hosts
+theming) and [lvim-ui](https://github.com/lvim-tech/lvim-ui) (the frames, the `kill` confirm and the
+`select` chooser). Optional, degrading gracefully when absent: [lvim-msgarea](https://github.com/lvim-tech/lvim-msgarea) hosts
 the `area` layout in its message-area zone (without it, `area` falls back to the bottom dock).
 
 ## Installation
@@ -32,6 +31,7 @@ is needed.
 ```lua
 vim.pack.add({
     { src = "https://github.com/lvim-tech/lvim-utils" },
+    { src = "https://github.com/lvim-tech/lvim-ui" },
     { src = "https://github.com/lvim-tech/lvim-term" },
 })
 require("lvim-term").setup({})
@@ -187,5 +187,5 @@ chassis has no concept of — the terminal body and the red/green tab accents:
 :checkhealth lvim-term
 ```
 
-Reports the shell, the lvim-utils base, the optional lvim-ui and lvim-msgarea integrations, and a
+Reports the shell, the lvim-utils base, lvim-ui, the optional lvim-msgarea integration, and a
 single-width audit of the status glyphs.

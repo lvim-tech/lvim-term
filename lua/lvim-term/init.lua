@@ -120,31 +120,25 @@ function M.kill(id)
         end
     end
     if term.job_id and not term.exited then
-        local ok, lvim_ui = pcall(require, "lvim-ui")
-        if ok and lvim_ui.confirm then
-            lvim_ui.confirm({
-                -- lvim-ui.confirm renders `opts.title or opts.prompt` as the question — it has NO
-                -- `message` field, so the terminal name must live in the title itself (else the user
-                -- confirms blind when several terminals are open).
-                title = ("Kill %q (still running)?"):format(term.name),
-                callback = function(yes)
-                    if yes then
-                        do_kill()
-                    end
-                end,
-            })
-            return
-        end
+        require("lvim-ui").confirm({
+            -- lvim-ui.confirm renders `opts.title or opts.prompt` as the question — it has NO
+            -- `message` field, so the terminal name must live in the title itself (else the user
+            -- confirms blind when several terminals are open).
+            title = ("Kill %q (still running)?"):format(term.name),
+            callback = function(yes)
+                if yes then
+                    do_kill()
+                end
+            end,
+        })
+        return
     end
     do_kill()
 end
 
 --- Pick a terminal from a chooser (via lvim-ui.select) and show it.
 function M.select()
-    local ok, lvim_ui = pcall(require, "lvim-ui")
-    if not ok then
-        return
-    end
+    local lvim_ui = require("lvim-ui")
     local items = {}
     for _, t in ipairs(manager.all()) do
         items[#items + 1] = {

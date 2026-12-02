@@ -109,18 +109,6 @@ local function current_panel()
     return nil
 end
 
----@type table|false|nil  cached lvim-utils.dock module (nil = unprobed, false = probed & absent)
-local dock_mod = nil
---- The dock-stack manager, or nil if unavailable (then lvim-term opens standalone, un-managed).
----@return table?
-local function get_dock()
-    if dock_mod == nil then
-        local ok, m = pcall(require, "lvim-utils.dock")
-        dock_mod = ok and m or false
-    end
-    return dock_mod or nil
-end
-
 --- Notify the dock manager that slot `p`'s frame was dismissed by the USER destroying it DIRECTLY (an
 --- external `:q` / `<C-w>c` on any frame window, or the chassis close keys on the chrome) — NOT a
 --- manager-driven park. This MIRRORS the lvim-picker consumer's self-dismiss: route it through
@@ -133,8 +121,8 @@ end
 --- No-op without a key (standalone) — nothing to notify.
 ---@param p LvimTermPanel
 local function notify_parked(p)
-    local d = get_dock()
-    if d and p.key then
+    local d = require("lvim-utils.dock")
+    if p.key then
         pcall(d.parked, p.key)
     end
 end
@@ -758,12 +746,12 @@ local function get_consumer(layout)
                         panels[name].parking = true
                     end
                 end
-                local d = get_dock()
+                local d = require("lvim-utils.dock")
                 for _, name in ipairs(LAYOUTS) do
                     local q = panels[name]
                     if q then
                         park(q) -- resets q.parking = false
-                        if d and q ~= p and q.key then
+                        if q ~= p and q.key then
                             pcall(d.dropped, q.key) -- drop the other layouts' now-dead entries (no reveal)
                         end
                     end
@@ -843,8 +831,8 @@ function M.show(id, layout)
     end
     local p = panel(layout)
     p.pending_term = term
-    local d = get_dock()
-    if d and config.dock.dock_stack then
+    local d = require("lvim-utils.dock")
+    if config.dock.dock_stack then
         -- STORE the returned ENTRY KEY (id, layout): the lifecycle notifications (`parked`/`hide`) for
         -- THIS layout's entry take that key back. Re-opening the same (id, layout) returns the same key
         -- and RE-SHOWS the one entry — never a duplicate in the stack.
@@ -865,8 +853,8 @@ end
 function M.hide(layout)
     local function hide_one(name)
         local p = panel(name)
-        local d = get_dock()
-        if d and config.dock.dock_stack and p.key then
+        local d = require("lvim-utils.dock")
+        if config.dock.dock_stack and p.key then
             d.hide(p.key) -- park + keep the entry on the stack (memory); NOT a kill
         else
             park(p)
