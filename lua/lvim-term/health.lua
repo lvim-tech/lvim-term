@@ -27,12 +27,11 @@ function M.check()
     if pcall(require, "lvim-utils.colors") then
         health.ok("lvim-utils found (palette + theming)")
     else
-        health.error("lvim-utils not found — theming is unavailable")
+        health.error("lvim-utils not found — required (theming, dock); the plugin cannot load")
     end
 
     -- Dock-stack integration: with `dock.dock_stack = true` the terminal joins the shared managed stack
-    -- (one-visible-per-layout, cyclable). Without lvim-utils.dock (an older lvim-utils) it can only
-    -- open standalone regardless of the flag — report both the module and the configured mode.
+    -- (one-visible-per-layout, cyclable) — report the module and the configured mode.
     if pcall(require, "lvim-utils.dock") then
         health.ok(
             ("lvim-utils.dock found — dock.dock_stack = %s (%s)"):format(
@@ -41,7 +40,7 @@ function M.check()
             )
         )
     else
-        health.info("lvim-utils.dock not found — the terminal opens standalone (dock.dock_stack has no effect)")
+        health.error("lvim-utils.dock not found — lvim-utils is required (update it)")
     end
 
     if pcall(require, "lvim-ui") then
@@ -53,17 +52,17 @@ function M.check()
     end
 
     -- The `area` layout docks in the lvim-msgarea zone (which owns the dock height); without it (or
-    -- with the zone disabled) `area` falls back to the bottom dock — degraded, not broken.
+    -- with the zone disabled) the surface grows cmdheight itself.
     local has_msgarea, msgarea = pcall(require, "lvim-msgarea")
     if has_msgarea then
         local zone_on = type(msgarea.is_enabled) == "function" and msgarea.is_enabled()
         health.ok(
             ("lvim-msgarea found (area layout docks in the zone; zone currently %s)"):format(
-                zone_on and "enabled" or "disabled — area falls back to the bottom dock"
+                zone_on and "enabled" or "disabled — area grows cmdheight itself"
             )
         )
     else
-        health.info("lvim-msgarea not found — the area layout falls back to the bottom dock")
+        health.info("lvim-msgarea not found (optional) — the area layout grows cmdheight itself, outside a message zone")
     end
 
     -- Verify the configured glyphs are single-width (the tab bar / chooser rely on it).

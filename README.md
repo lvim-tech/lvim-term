@@ -12,10 +12,12 @@ via a clickable tab bar, and **sent** commands (the builds / REPL workflow).
 
 Requires **Neovim >= 0.10** and [lvim-utils](https://github.com/lvim-tech/lvim-utils) (palette +
 theming) and [lvim-ui](https://github.com/lvim-tech/lvim-ui) (the frames, the `kill` confirm and the
-`select` chooser). Optional, degrading gracefully when absent: [lvim-msgarea](https://github.com/lvim-tech/lvim-msgarea) hosts
-the `area` layout in its message-area zone (without it, `area` falls back to the bottom dock).
+`select` chooser). Optional: [lvim-msgarea](https://github.com/lvim-tech/lvim-msgarea) hosts
+the `area` layout in its message-area zone (without it, `area` grows `cmdheight` itself).
 
 ## Installation
+
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) reads the plugin's `pack.lua` and installs what it requires by itself; with `vim.pack` or any other manager, list those dependencies yourself.
 
 ### lvim-installer (recommended)
 
@@ -115,7 +117,7 @@ Every layout's size + backdrop come from the ONE central geometry authority
   at the screen bottom) via msgarea's shared `host_window` primitive: the **zone owns the height**
   (the shared control-center `ui.size.area.height` setting) and keeps the terminal in place as the
   zone reflows — lvim-term never computes area geometry itself. When lvim-msgarea is absent or its
-  zone is disabled, `area` falls back to the bottom dock.
+  zone is disabled, `area` grows `cmdheight` itself.
 
 The three layouts are **independent**: the shared dock keys every entry by `(id, layout)`, so the
 terminal can be docked in **float, bottom and area at the same time** — three parallel display

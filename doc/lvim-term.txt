@@ -34,10 +34,9 @@ respawned in the same slot (id and name stay stable).
 
 - Neovim >= 0.10
 - lvim-utils (palette + theming)
-- optional: lvim-ui — the kill-confirm dialog + the `select` chooser (both
-  degrade gracefully without it; the tabs still work)
+- lvim-ui (the frames, the kill-confirm dialog + the `select` chooser)
 - optional: lvim-msgarea — hosts the `area` layout in its message-area zone
-  (without it, `area` falls back to the bottom dock)
+  (without it, `area` grows 'cmdheight' itself)
 
 ==============================================================================
 3. INSTALLATION                                         *lvim-term-installation*
@@ -45,9 +44,13 @@ respawned in the same slot (id and name stay stable).
 lvim-installer (recommended): >vim
     :LvimInstaller plugins
 <
+lvim-pack reads the plugin's pack.lua and installs what it requires by itself;
+with vim.pack or any other manager, list those dependencies yourself.
+
 Native (vim.pack): >lua
     vim.pack.add({
         { src = "https://github.com/lvim-tech/lvim-utils" },
+        { src = "https://github.com/lvim-tech/lvim-ui" },
         { src = "https://github.com/lvim-tech/lvim-term" },
     })
     require("lvim-term").setup({})
@@ -211,7 +214,7 @@ keeps no size of its own. Override a layout for THIS plugin only with
              terminal placed as the zone reflows; lvim-term never computes
              area geometry itself. Hiding releases the dock and collapses the
              zone. Without lvim-msgarea (or with its zone disabled), `area`
-             falls back to the bottom dock.
+             grows 'cmdheight' itself.
 
 The three layouts are INDEPENDENT. The shared dock keys every entry by
 (id, layout), so the terminal can be docked in float, bottom AND area at the
@@ -242,7 +245,7 @@ lvim-term adds only the terminal body and the red/green tab accents:
 10. HEALTH                                                    *lvim-term-health*
 
 `:checkhealth lvim-term` reports the shell terminals run, the lvim-utils base,
-the optional lvim-ui and lvim-msgarea integrations, a single-width audit of the
+lvim-ui, the optional lvim-msgarea integration, a single-width audit of the
 configured glyphs, and the current registry size.
 
 vim:tw=78:ts=8:ft=help:norl:

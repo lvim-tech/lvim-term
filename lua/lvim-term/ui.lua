@@ -815,7 +815,7 @@ end
 --- re-shows the "lvim-term" dock entry FOR THAT LAYOUT (hiding any other consumer in that layout, and
 --- being cyclable with `<Leader>n`/`<Leader>p`). Opening in a DIFFERENT layout adds a 2nd/3rd live
 --- frame — it does NOT move the existing one, so the terminal can be present in float AND bottom AND
---- area at once. With `dock.dock_stack = false` — or without the manager (an older lvim-utils) — it
+--- area at once. With `dock.dock_stack = false` it
 --- opens STANDALONE (`realize`): the frame still sizes from the central geometry (ui.tabs reads it,
 --- with `config.dock.force[layout]` on top), it simply does NOT join the managed stack. Switching
 --- TERMINALS (an inner-tab `id`) re-shows the same entry and reconciles the frame onto that tab — a
