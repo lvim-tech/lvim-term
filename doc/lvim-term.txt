@@ -130,7 +130,7 @@ full-width — `width` / `width_auto` are ignored there.
     :LvimTerm next | prev            switch tabs
     :LvimTerm select                 pick a terminal (lvim-ui chooser)
     :LvimTerm kill                   close the current one (confirm if running)
-    :LvimTerm <sub> float|area|bottom  a layout token anywhere in the args
+    :LvimTerm <sub> `float|area|bottom`  a layout token anywhere in the args
 
 Lua: >lua
     local term = require("lvim-term")
